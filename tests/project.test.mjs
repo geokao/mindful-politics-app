@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
-const SHIPPED = ["README.md", "package.json", ".gitignore", "index.html", "css", "js", "docs", "prompts", "shared", "site", "tests", "tools", "worker"];
+const SHIPPED = ["README.md", "package.json", ".gitignore", "index.html", "css", "js", ".nojekyll", "docs", "prompts", "shared", "site", "tests", "tools", "worker"];
 const files = SHIPPED.flatMap((p) =>
   /\./.test(p.slice(1)) || p === ".gitignore" ? [p] : readdirSync(join(root, p), { recursive: true, withFileTypes: true })
     .filter((e) => e.isFile())
