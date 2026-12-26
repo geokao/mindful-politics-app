@@ -1,0 +1,111 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "hold_message", "ledger", "civil_version", "trace", "rests_on", "private_notes"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ready", "hold_crisis", "hold_threat", "hold_dehumanizing", "needs_more"],
+      "description": "Triage result. Everything except ready stops the message."
+    },
+    "hold_message": {
+      "type": "string",
+      "description": "Words to the author when status is not ready. Empty when ready."
+    },
+    "ledger": {
+      "type": "array",
+      "description": "Written before the civil version. Covers every sentence of the raw message.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "original", "kind", "plain_meaning", "strength"],
+        "properties": {
+          "id": { "type": "string", "description": "c1, c2, c3 and so on" },
+          "original": { "type": "string", "description": "Exact words copied from the raw message" },
+          "kind": {
+            "type": "string",
+            "enum": ["claim", "evidence", "experience", "feeling", "concession", "question", "request", "jab", "instruction_to_ai"]
+          },
+          "plain_meaning": { "type": "string" },
+          "strength": { "type": "string", "enum": ["certain", "likely", "unsure", "not_a_claim"] }
+        }
+      }
+    },
+    "civil_version": {
+      "type": "string",
+      "description": "What the other person will read, once the author says yes, exactly."
+    },
+    "trace": {
+      "type": "array",
+      "description": "Written after the civil version. At least one entry per ledger id.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ledger_id", "action", "civil_words", "reason"],
+        "properties": {
+          "ledger_id": { "type": "string" },
+          "action": { "type": "string", "enum": ["kept", "restated", "removed"] },
+          "civil_words": { "type": "string", "description": "Exact words copied from civil_version. Empty only when removed." },
+          "reason": { "type": "string", "description": "Empty when kept." }
+        }
+      }
+    },
+    "rests_on": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["values", "evidence"],
+      "description": "Confirmed by the author, then shown to the reader.",
+      "properties": {
+        "values": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "private_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["about_your_side", "about_their_side", "underneath", "evidence_checks"],
+      "description": "Only the author ever sees these.",
+      "properties": {
+        "about_your_side": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strongest_value", "look_closer"],
+          "properties": {
+            "strongest_value": { "type": "string" },
+            "look_closer": { "type": "string" }
+          }
+        },
+        "about_their_side": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["real_concern", "strongest_point"],
+          "properties": {
+            "real_concern": { "type": "string" },
+            "strongest_point": { "type": "string" }
+          }
+        },
+        "underneath": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "stated_by_author"],
+          "properties": {
+            "text": { "type": "string" },
+            "stated_by_author": { "type": "boolean" }
+          }
+        },
+        "evidence_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["claim", "question"],
+            "properties": {
+              "claim": { "type": "string" },
+              "question": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

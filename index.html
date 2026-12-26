@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A private prototype. Two people who disagree about politics, with an AI translator between them.">
+  <title>Mindful Politics: a private prototype</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='9' fill='%231f6b60'/%3E%3Ccircle cx='20' cy='16' r='9' fill='%23b9782a' fill-opacity='.85'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <p class="brand">Mindful Politics</p>
+    <p class="notice">Private prototype. The conversations are scripted and the people are fictional.</p>
+    <nav aria-label="Sections">
+      <a class="nav-link" href="#talk" data-view="talk">Conversations</a>
+      <a class="nav-link" href="#try" data-view="try">Try a message</a>
+      <a class="nav-link" href="#how" data-view="how">How this works</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="panel">This prototype needs JavaScript to step through the conversations.</p></noscript>
+
+    <!-- 1. Scripted conversations -->
+    <section id="view-talk" class="view" aria-labelledby="talk-title">
+      <h1 id="talk-title" tabindex="-1">Two people who disagree, with a translator between them</h1>
+
+      <div id="picker">
+        <p class="lead">Each person writes exactly what they feel. The translator carries it across without the contempt, and the author approves every word before it goes.</p>
+        <h2>Pick a conversation</h2>
+        <ul id="topic-list" class="topic-list"></ul>
+      </div>
+
+      <div id="conversation" hidden>
+        <button type="button" id="change-topic" class="btn quiet">Choose another conversation</button>
+        <h2 id="topic-title"></h2>
+        <dl id="people" class="people"></dl>
+
+        <section id="thread" aria-labelledby="thread-title" hidden>
+          <h3 id="thread-title">The conversation so far</h3>
+          <ol id="thread-list" class="thread"></ol>
+        </section>
+
+        <article id="turn" aria-labelledby="turn-title">
+          <p id="turn-progress" class="progress"></p>
+          <h3 id="turn-title" tabindex="-1"></h3>
+
+          <div class="switch" role="group" aria-label="Which version to show">
+            <button type="button" id="show-raw" aria-pressed="true">Raw message sent</button>
+            <button type="button" id="show-civil" aria-pressed="false">Mindful translation delivered</button>
+          </div>
+
+          <div id="message" class="message"></div>
+          <div id="after-message"></div>
+
+          <section class="cards" aria-labelledby="cards-title">
+            <h4 id="cards-title"></h4>
+            <div id="cards"></div>
+          </section>
+        </article>
+
+        <section id="ending" aria-labelledby="ending-title" hidden></section>
+
+        <nav class="stepper" aria-label="Step through the conversation">
+          <button type="button" id="prev" class="btn">Back</button>
+          <button type="button" id="next" class="btn primary">Next message</button>
+        </nav>
+      </div>
+      <p id="status" class="visually-hidden" role="status"></p>
+    </section>
+
+    <!-- 2. Sandbox -->
+    <section id="view-try" class="view" aria-labelledby="try-title" hidden>
+      <h1 id="try-title" tabindex="-1">Try translating a raw message</h1>
+      <p class="callout"><strong>This is a local demonstration, with no AI call.</strong> Simple rules on this page look for patterns and sketch what a translator does with them. They can't understand meaning. The production version sends your message to an AI model with the prompt shown at the bottom. Nothing you type here leaves your device.</p>
+
+      <h2 id="examples-title">Start from an example</h2>
+      <div id="examples" class="chips" role="group" aria-labelledby="examples-title"></div>
+
+      <label for="raw-input" class="field-label">Or write your own, as heated as it is</label>
+      <textarea id="raw-input" rows="6" maxlength="2000" aria-describedby="raw-hint" placeholder="Write it the way you would say it out loud."></textarea>
+      <p id="raw-hint" class="hint">Up to 2,000 characters. It stays on this page.</p>
+
+      <div id="guess" class="guess" hidden>
+        <p id="guess-line" class="hint"></p>
+        <div class="fields">
+          <div>
+            <label for="topic-select" class="field-label">Topic</label>
+            <select id="topic-select"></select>
+          </div>
+          <div>
+            <label for="side-select" class="field-label">Your side is closer to</label>
+            <select id="side-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sandbox-out"></div>
+      <p id="sandbox-status" class="visually-hidden" role="status"></p>
+
+      <section class="payload" aria-labelledby="payload-title">
+        <h2 id="payload-title">The exact prompt the live version would send</h2>
+        <p>Two pieces of text go to the AI model: the translator's instructions, which stay the same every time, and your message, which updates as you type. You could copy both into an AI assistant today to see a live translation.</p>
+        <h3 id="user-payload-title">Your message, as the model receives it</h3>
+        <pre id="user-payload" tabindex="0" aria-labelledby="user-payload-title"></pre>
+        <details>
+          <summary>The translator's instructions (system prompt)</summary>
+          <pre id="system-payload" tabindex="0" aria-label="System prompt"></pre>
+        </details>
+        <details>
+          <summary>The form the answer must take (output schema)</summary>
+          <pre id="schema-payload" tabindex="0" aria-label="Output schema"></pre>
+        </details>
+        <button type="button" id="copy-payload" class="btn">Copy the whole prompt</button>
+        <p id="copy-status" class="hint" role="status"></p>
+      </section>
+    </section>
+
+    <!-- 3. How this works -->
+    <section id="view-how" class="view" aria-labelledby="how-title" hidden>
+      <h1 id="how-title" tabindex="-1">How this works</h1>
+      <p class="lead">The hope is that each person learns what they believe and why, and then what the other person believes and the evidence they rely on.</p>
+      <ol class="steps">
+        <li><strong>You write the raw version.</strong> Angry is fine. Nobody else sees this one.</li>
+        <li><strong>The translator lists every claim first.</strong> Each claim, feeling, and experience has to reach the other side as strongly as you put it down. An insult that carries a claim is restated. Only name-calling and mockery are removed, and you see the list.</li>
+        <li><strong>You check the words.</strong> You read the translation, the values and evidence it rests on, and a question about what may sit underneath. Nothing is sent until you answer "Yes, exactly". If it's off, you say what you meant and check again.</li>
+        <li><strong>You get two private cards.</strong> One is about your side: the value at its strongest, and a place to look closer. The other is about their side: what they care about, and their best point.</li>
+        <li><strong>The other person reads your approved words,</strong> with the values and evidence you confirmed. Then they write back, the same way.</li>
+      </ol>
+
+      <h2>Who sees what</h2>
+      <table>
+        <thead><tr><th scope="col">Item</th><th scope="col">You</th><th scope="col">The other person</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Your raw message</th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">The approved translation</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Values and evidence it rests on</th><td>Yes</td><td>Yes, once you confirm</td></tr>
+          <tr><th scope="row">What changed</th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">Learning cards and the question underneath</th><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table>
+
+      <h2>The same standard for both sides</h2>
+      <p>A sneer from the left and a sneer from the right get the same treatment, and so do hard claims from either. Try it: pick two examples from opposite sides in <a href="#try">Try a message</a> and compare them.</p>
+
+      <h2>What the translator won't carry</h2>
+      <p>A polite threat is still a threat, so threats are stopped. So are claims that a group of people is less than human. If someone sounds in danger, the politics stops and they are pointed to help.</p>
+
+      <h2>About this prototype</h2>
+      <ul>
+        <li>It's private, and it's an early draft shared for feedback.</li>
+        <li>The five conversations are written by hand to show the design. No AI runs on this page.</li>
+        <li>The people and their stories are fictional.</li>
+        <li>The page has no accounts, no tracking, and no network calls. Reload it and everything resets.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>Mindful Politics, a private prototype. December 2026.</p></footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/scenarios.js"></script>
+  <script src="js/sandbox.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

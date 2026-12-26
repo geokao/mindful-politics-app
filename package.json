@@ -1,0 +1,13 @@
+{
+  "name": "mindful-politics-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A translator for two people with opposing political views. Static prototype plus a Cloudflare Worker starter.",
+  "scripts": {
+    "sync": "node tools/sync.mjs",
+    "test": "node --test tests/*.test.mjs worker/test/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --directory site"
+  },
+  "engines": { "node": ">=20" }
+}

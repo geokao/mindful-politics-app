@@ -1,0 +1,12 @@
+{
+  "name": "mindful-politics-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "dry-run": "WRANGLER_HIDE_BANNER=true WRANGLER_LOG_PATH=.wrangler/logs WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "engines": { "node": ">=20" }
+}

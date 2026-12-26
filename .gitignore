@@ -1,0 +1,27 @@
+# An allow-list. Everything is ignored unless it is named here, so private notes and keys
+# sitting in this folder can't be committed by accident.
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/docs/
+!/prompts/
+!/shared/
+!/site/
+!/index.html
+!/css/
+!/js/
+!/.nojekyll
+!/tests/
+!/tools/
+!/worker/
+
+# Never, even inside the folders above
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env*
+.wrangler/
+node_modules/
+.DS_Store
+*.log
